@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eef1eb">
+<title>YEAR WALK｜迷失森林的預言之旅</title>
+<style>
+:root{
+  --ink:#26332f;--muted:#69766f;--paper:#f5f6f1;--card:#fffefa;
+  --moss:#718477;--moss-dark:#435b50;--mist:#dfe7df;--wood:#8a7057;
+  --line:#dce2da;--gold:#b99a68;--shadow:0 16px 40px rgba(42,57,49,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.7}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #bd9b64;outline-offset:3px}
+.serif,h1,h2,h3,.brand,.creature-name{font-family:Georgia,"Noto Serif TC",serif}
+header{position:sticky;top:0;z-index:20;background:rgba(248,249,245,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:1.2rem;letter-spacing:.18em;font-weight:bold;color:var(--moss-dark);white-space:nowrap}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav button{border:0;background:transparent;color:var(--muted);padding:8px 11px;border-radius:999px;font-size:.9rem}
+.nav button:hover,.nav button.active{background:var(--mist);color:var(--moss-dark)}
+main{max-width:1160px;margin:auto;padding:0 22px 70px}
+.hero{min-height:510px;margin:28px 0 54px;border-radius:28px;overflow:hidden;position:relative;display:grid;place-items:center;text-align:center;color:#f8f8f1;background:
+ radial-gradient(ellipse at 50% 82%,rgba(218,229,216,.8) 0 8%,transparent 40%),
+ linear-gradient(180deg,rgba(22,39,34,.1),rgba(20,35,30,.72)),
+ repeating-linear-gradient(86deg,transparent 0 8%,rgba(26,47,39,.13) 8.2% 8.8%,transparent 9% 15%),
+ linear-gradient(135deg,#aab9ac,#526b5e 48%,#263e35)}
+.hero:before,.hero:after{content:"";position:absolute;bottom:-30px;width:42%;height:85%;opacity:.55;background:
+ linear-gradient(90deg,transparent 44%,#233a31 45% 53%,transparent 54%),
+ linear-gradient(0deg,#20372e 0 18%,transparent 18%),
+ repeating-linear-gradient(90deg,transparent 0 12%,rgba(28,49,40,.8) 12.5% 14%,transparent 14.5% 24%);
+ clip-path:polygon(0 100%,0 32%,12% 45%,18% 10%,28% 42%,37% 0,48% 38%,60% 8%,72% 42%,83% 15%,100% 46%,100% 100%)}
+.hero:before{left:0}.hero:after{right:0;transform:scaleX(-1);opacity:.38}
+.hero-content{position:relative;z-index:1;padding:50px 22px;max-width:760px}
+.eyebrow{letter-spacing:.24em;text-transform:uppercase;font-size:.75rem;color:#dce8dc}
+.hero h1{font-size:clamp(3rem,9vw,6.5rem);letter-spacing:.16em;line-height:1.05;margin:15px 0}
+.hero .subtitle{font-family:Georgia,serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.35rem);color:#e1e9df}
+.hero p{max-width:590px;margin:24px auto;color:#eef2ec}
+.primary,.secondary,.choice-btn{border:0;border-radius:999px;padding:12px 23px;font-weight:650;transition:.2s}
+.primary{background:#f4f5ee;color:#30443a;box-shadow:0 8px 24px #17271f40}
+.primary:hover{transform:translateY(-2px);background:white}
+.secondary{background:var(--moss-dark);color:white}
+.secondary:hover{background:#30483d;transform:translateY(-2px)}
+.section{margin:52px 0;scroll-margin-top:90px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.kicker{font-size:.72rem;letter-spacing:.2em;color:var(--moss);font-weight:750;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:3px 0 5px;line-height:1.2}
+.lead{color:var(--muted);margin:0;max-width:700px}
+.feature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.feature-card,.panel,.place-card,.creature-card,.diary-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(44,58,50,.035)}
+.feature-card{padding:19px 15px;text-align:left;min-height:165px;transition:.2s;color:var(--ink)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9c8ba}
+.feature-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--mist);font-size:1.3rem;margin-bottom:13px}
+.feature-card strong{display:block;font-family:Georgia,"Noto Serif TC",serif;font-size:1.03rem}
+.feature-card small{color:var(--muted)}
+.panel{padding:clamp(18px,4vw,30px)}
+.hidden{display:none!important}
+.view{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.backline{display:flex;align-items:center;justify-content:space-between;margin:25px 0 15px;gap:10px}
+.text-btn{border:0;background:none;color:var(--moss-dark);font-weight:700;padding:8px 0}
+.text-btn:hover{text-decoration:underline}
+.progress-wrap{background:#e4e9e2;height:8px;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress{height:100%;width:0;background:var(--moss);transition:width .3s}
+.map-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.forest-map{min-height:390px;border-radius:20px;position:relative;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 55%,#d9e3d8 0 8%,transparent 48%),
+ linear-gradient(145deg,#b9c9bb,#829b88 55%,#637e70)}
+.forest-map:before{content:"";position:absolute;inset:0;background:
+ repeating-radial-gradient(ellipse at 50% 50%,transparent 0 38px,rgba(255,255,255,.18) 39px 41px,transparent 42px 75px),
+ repeating-linear-gradient(30deg,transparent 0 42px,rgba(45,77,59,.13) 43px 46px,transparent 47px 90px)}
+.map-path{position:absolute;left:10%;top:14%;width:80%;height:75%;border:3px dashed rgba(248,250,242,.65);border-left-color:transparent;border-radius:48% 42% 55% 35%;transform:rotate(-17deg)}
+.map-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);border:2px solid white;border-radius:999px;background:#f9faf4;color:#344b3e;padding:9px 12px;box-shadow:0 4px 12px #20382b40;font-weight:700;white-space:nowrap;font-size:.84rem}
+.map-pin:hover,.map-pin.selected{background:var(--moss-dark);color:white}
+.map-note{color:var(--muted);font-size:.88rem}
+.place-detail{min-height:390px;display:flex;flex-direction:column;justify-content:center}
+.place-detail .big-icon{font-size:2.6rem}
+.place-detail h3{font-size:1.6rem;margin:8px 0}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--moss-dark);font-size:.78rem;margin:3px}
+.creature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.creature-card{overflow:hidden;text-align:left;padding:0;color:var(--ink);transition:.2s}
+.creature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.creature-art{height:130px;display:grid;place-items:center;font-size:3.1rem;background:linear-gradient(145deg,#e4ebe2,#bdcdbf)}
+.creature-card:nth-child(2n) .creature-art{background:linear-gradient(145deg,#e8e5dc,#c9c5b5)}
+.creature-info{padding:13px}
+.creature-info strong{display:block;font-family:Georgia,serif}
+.creature-info small{color:var(--muted)}
+.detail-grid{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:start}
+.detail-art{min-height:170px;border-radius:18px;background:var(--mist);display:grid;place-items:center;font-size:5rem}
+.diary-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.diary-tab{border:1px solid var(--line);background:#fffefa;border-radius:13px;padding:12px 7px;color:var(--muted)}
+.diary-tab.active,.diary-tab.done{background:var(--mist);border-color:#b7c8b9;color:var(--moss-dark)}
+.diary-paper{background:#f1ecdf;border:1px solid #ded4c1;border-radius:12px;padding:24px;min-height:205px;color:#514b40;box-shadow:inset 0 0 30px #9b8b6b12}
+.diary-paper h3{margin-top:0}
+.clue{font-family:Georgia,serif;font-size:1.7rem;color:#7b6346;letter-spacing:.15em}
+.symbols{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.symbol-chip{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 15px;min-width:55px;font-size:1.4rem;color:var(--wood)}
+.symbol-chip.found{background:var(--mist);border-color:#9fb5a2}
+.box-art{min-height:180px;border-radius:18px;background:linear-gradient(135deg,#8e765c,#604c3b);display:grid;place-items:center;color:#f5e9d5;font-size:4rem;box-shadow:inset 0 0 35px #34241970}
+.code-input{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.code-input input{width:58px;height:58px;text-align:center;border:1px solid #cbd4cb;border-radius:12px;background:white;font-size:1.7rem;color:var(--ink)}
+.message{padding:12px 15px;border-radius:12px;margin-top:12px;background:var(--mist);color:var(--moss-dark)}
+.message.error{background:#f4e6e2;color:#8b4539}
+.letter{background:#f1ecdf;padding:23px;border-radius:12px;border:1px solid #ded4c1;color:#514b40}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}
+.choice-btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:16px;text-align:left;padding:18px;min-height:145px}
+.choice-btn:hover,.choice-btn.selected{border-color:var(--moss);background:var(--mist)}
+.choice-btn strong{display:block;margin:7px 0}
+.ending{background:linear-gradient(145deg,#e7ece4,#f8f7ef);padding:26px;border-radius:18px;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#30483d;color:white;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.feature-grid{grid-template-columns:repeat(3,1fr)}.creature-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ .nav{align-items:flex-start;flex-direction:column;padding:10px 16px;gap:5px}
+ .nav-links{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:3px}
+ .nav button{white-space:nowrap;font-size:.82rem;padding:7px 10px}
+ main{padding:0 15px 45px}.hero{min-height:450px;margin:18px 0 38px;border-radius:20px}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}.feature-card{min-height:145px}
+ .map-layout{grid-template-columns:1fr}.forest-map{min-height:340px}
+ .creature-grid{grid-template-columns:repeat(2,1fr)}.creature-art{height:115px}
+ .diary-list{grid-template-columns:repeat(5,minmax(60px,1fr));overflow-x:auto}
+ .diary-tab{font-size:.8rem}.detail-grid{grid-template-columns:1fr}.detail-art{min-height:120px}
+ .choices{grid-template-columns:1fr}.choice-btn{min-height:unset}
+ .section-head{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="主要導覽">
+    <div class="brand">YEAR WALK</div>
+    <div class="nav-links">
+      <button class="active" data-view="home">首頁</button>
+      <button data-view="forest">森林探索</button>
+      <button data-view="creatures">生物圖鑑</button>
+      <button data-view="diary">神祕日記</button>
+      <button data-view="box">木盒解謎</button>
+      <button data-view="destiny">命運選擇</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="view">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">A SWEDISH FOLKLORE JOURNEY</div>
+        <h1>YEAR WALK</h1>
+        <div class="subtitle">Beyond the Forest, Beyond Time.</div>
+        <p>傳說，在新年的夜晚走進森林，就能窺見尚未到來的命運。你願意踏出第一步嗎？</p>
+        <button class="primary" onclick="go('forest')">開始探索　→</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-head"><div><div class="kicker">YOUR JOURNEY</div><h2>選擇一段旅程</h2><p class="lead">探索森林、認識古老傳說，並找出藏在日記裡的五個符號。</p></div></div>
+      <div class="feature-grid">
+        <button class="feature-card" onclick="go('forest')"><span class="feature-icon">🌲</span><strong>The Forest</strong><small>探索迷霧森林</small></button>
+        <button class="feature-card" onclick="go('creatures')"><span class="feature-icon">🦉</span><strong>Creatures</strong><small>認識民俗生物</small></button>
+        <button class="feature-card" onclick="go('diary')"><span class="feature-icon">📖</span><strong>Lost Diary</strong><small>閱讀神祕日記</small></button>
+        <button class="feature-card" onclick="go('box')"><span class="feature-icon">🗝️</span><strong>Mysterious Box</strong><small>破解木盒密碼</small></button>
+        <button class="feature-card" onclick="go('destiny')"><span class="feature-icon">⌛</span><strong>Your Destiny</strong><small>選擇你的命運</small></button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="kicker">THE LEGEND</div>
+      <h2>預知未來，需要付出什麼？</h2>
+      <p class="lead">Year Walk（瑞典語 Årsgång）源自瑞典民間傳說。人們相信，在特定的新年時刻獨自走入黑暗，可能看見未來的徵兆。這趟旅程將帶你走進傳說與想像交會的森林。</p>
+    </div>
+  </section>
+
+  <section id="forest" class="view hidden">
+    <div class="backline"><button class="text-btn" onclick="go('home')">← 返回首頁</button><span class="tag">01 / EXPLORATION</span></div>
+    <div class="section-head"><div><div class="kicker">THE FOREST</div><h2>迷霧中的路徑</h2><p class="lead">點選地圖上的地點，尋找散落在森林裡的故事與線索。</p></div></div>
+    <div class="map-layout">
+      <div class="forest-map" aria-label="森林互動地圖">
+        <div class="map-path"></div>
+        <button class="map-pin" style="left:22%;top:25%" onclick="showPlace('cabin',this)">🏚 小屋</button>
+        <button class="map-pin" style="left:70%;top:22%" onclick="showPlace('mill',this)">⚙ 磨坊</button>
+        <button class="map-pin" style="left:47%;top:51%" onclick="showPlace('stream',this)">〰 溪流</button>
+        <button class="map-pin" style="left:22%;top:77%" onclick="showPlace('woods',this)">🌲 森林深處</button>
+        <button class="map-pin" style="left:77%;top:76%" onclick="showPlace('church',this)">⛪ 教堂</button>
+      </div>
+      <div class="panel place-detail" id="placeDetail">
+        <div class="big-icon">🌫️</div><span class="kicker">A PLACE UNKNOWN</span>
+        <h3>森林正在等待</h3>
+        <p class="lead">選擇地圖上的地點，聆聽它留下的故事。每一次探索都會留下記號。</p>
+        <p class="map-note">已探索：<strong id="placeCount">0</strong> / 5 個地點</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="creatures" class="view hidden">
+    <div class="backline"><button class="text-btn" onclick="go('home')">← 返回首頁</button><span class="tag">02 / FOLKLORE</span></div>
+    <div class="section-head"><div><div class="kicker">FOLKLORE CREATURES</div><h2>森林裡的異界居民</h2><p class="lead">點選生物，閱讀牠們在瑞典民間傳說中的身分。以下內容為民俗概念與遊戲靈感的整理。</p></div></div>
+    <div class="creature-grid" id="creatureGrid"></div>
+    <div class="panel hidden" id="creatureDetail" style="margin-top:18px"></div>
+  </section>
+
+  <section id="diary" class="view hidden">
+    <div class="backline"><button class="text-btn" onclick="go('home')">← 返回首頁</button><span class="tag">03 / CLUES</span></div>
+    <div class="section-head"><div><div class="kicker">THE LOST DIARY</div><h2>Theodor 的遺失日記</h2><p class="lead">五篇日記藏著五個古老符號。閱讀每一篇，找到頁面中的符號，再將它記錄下來。</p></div></div>
+    <div class="panel">
+      <div class="progress-wrap"><div class="progress" id="diaryProgress"></div></div>
+      <p class="map-note" id="diaryProgressText">已找到 0 / 5 個符號</p>
+      <div class="diary-list" id="diaryTabs"></div>
+      <div class="diary-paper" id="diaryPaper"></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px">
+        <button class="secondary" id="findSymbolBtn" onclick="findCurrentSymbol()">記錄這篇日記的符號</button>
+        <button class="text-btn" onclick="go('box')">前往木盒 →</button>
+      </div>
+      <div class="message hidden" id="diaryMessage" role="status"></div>
+    </div>
+  </section>
+
+  <section id="box" class="view hidden">
+    <div class="backline"><button class="text-btn" onclick="go('home')">← 返回首頁</button><span class="tag">04 / THE PUZZLE</span></div>
+    <div class="section-head"><div><div class="kicker">THE MYSTERIOUS BOX</div><h2>木盒正在等待解答</h2><p class="lead">依照日記日期的先後順序，輸入你找到的五個符號。每個符號代表一個數字形狀。</p></div></div>
+    <div class="panel">
+      <div class="box-art">▣</div>
+      <p class="lead" style="margin-top:18px">提示：仔細觀察日記中的形狀。符號順序依日期排列，不是依你閱讀的先後。</p>
+      <div class="symbols" aria-label="已收集符號" id="collectedSymbols"></div>
+      <label for="boxCode"><strong>輸入五個符號（使用下方按鈕選擇）</strong></label>
+      <div class="code-input" id="codeSlots"></div>
+      <div class="symbols" id="symbolChoices">
+        <button class="symbol-chip" onclick="addSymbol('▽')">▽</button>
+        <button class="symbol-chip" onclick="addSymbol('◐')">◐</button>
+        <button class="symbol-chip" onclick="addSymbol('□')">□</button>
+        <button class="symbol-chip" onclick="addSymbol('△')">△</button>
+        <button class="symbol-chip" onclick="addSymbol('◡')">◡</button>
+        <button class="symbol-chip" onclick="addSymbol('⌫')">⌫</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="secondary" onclick="checkBox()">嘗試開啟木盒</button><button class="text-btn" onclick="clearCode()">清除重來</button></div>
+      <div class="message hidden" id="boxMessage" role="status"></div>
+      <div class="letter hidden" id="boxLetter" style="margin-top:18px">
+        <div class="kicker">A LETTER FROM THE FUTURE</div>
+        <h3>給仍在森林中的旅人</h3>
+        <p>如果你讀到這封信，代表時間的縫隙已經為你打開。</p>
+        <p>你已經看見那些徵兆，但看見未來，不代表你必須照著它走。真正重要的不是預言說了什麼，而是你準備如何回應。</p>
+        <p>森林的路仍在前方。做出選擇吧。</p>
+        <button class="secondary" onclick="go('destiny')">前往最後的選擇 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="destiny" class="view hidden">
+    <div class="backline"><button class="text-btn" onclick="go('home')">← 返回首頁</button><span class="tag">05 / YOUR DESTINY</span></div>
+    <div class="section-head"><div><div class="kicker">THE FINAL CHOICE</div><h2>你會如何面對未來？</h2><p class="lead">預言已經揭曉，但故事還沒有結束。選擇你的道路，看看森林如何回應。</p></div></div>
+    <div class="panel">
+      <div class="choices">
+        <button class="choice-btn" onclick="chooseEnding('change',this)"><span>✦ A</span><strong>改變未來</strong><small>Change the Future</small><p>你決定不讓預言成為命令。</p></button>
+        <button class="choice-btn" onclick="chooseEnding('accept',this)"><span>⌛ B</span><strong>接受命運</strong><small>Accept Destiny</small><p>你選擇理解並接受即將到來的一切。</p></button>
+        <button class="choice-btn" onclick="chooseEnding('unknown',this)"><span>🌫 C</span><strong>走向未知</strong><small>Enter the Unknown</small><p>你不尋求答案，只繼續向森林深處走去。</p></button>
+      </div>
+      <div class="ending hidden" id="endingPanel" aria-live="polite"></div>
+      <button class="text-btn" onclick="resetAll()">↻ 重新開始這趟旅程</button>
+    </div>
+  </section>
+</main>
+<footer>YEAR WALK · 一場受瑞典民俗啟發的互動敘事體驗<br><small>本網站為課堂創作，並非官方遊戲網站。角色與結局內容含原創改編。</small></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const state={places:new Set(),creatures:new Set(),diary:new Set(),currentDiary:0,code:[],boxOpen:false,ending:null};
+const places={
+ cabin:{icon:"🏚️",name:"森林小屋",en:"THE CABIN",story:"風雪拍打著窗戶。桌上留著一盞快要熄滅的燈，以及一張寫著「不要在午夜後回頭」的紙條。",clue:"你在桌角找到一個倒三角形的刻痕。"},
+ mill:{icon:"⚙️",name:"老磨坊",en:"THE MILL",story:"磨坊的輪子早已停止轉動。這裡曾是 Daniel 與 Stina 相遇的地方，木樑上還留著模糊的名字。",clue:"一段舊記憶提醒你：有些答案藏在日期裡。"},
+ stream:{icon:"〰️",name:"結霜溪流",en:"THE STREAM",story:"冰層下傳來細微的水聲。傳說水域附近有會引誘旅人的異界生物，切勿輕易相信眼前所見。",clue:"水面映出半圓形的影子。"},
+ woods:{icon:"🌲",name:"森林深處",en:"THE DEEP WOODS",story:"樹木像沉默的守望者。霧氣在枝葉間移動，遠處似乎有人呼喚你的名字。",clue:"樹皮上刻著一個方形記號。"},
+ church:{icon:"⛪",name:"古老教堂",en:"THE OLD CHURCH",story:"教堂鐘聲在無人的夜裡響起。門前的石階覆滿白霜，門後像是藏著最後一段預言。",clue:"門邊的石頭上刻著三角形與弧形。"}
+};
+const creatures=[
+ {id:"huldra",icon:"🌿",name:"Huldra",zh:"森林女妖",origin:"斯堪地那維亞森林傳說",story:"Huldra 常被描述為居住在森林中的女性精靈，外表迷人，卻帶有非人的特徵。傳說提醒旅人，不要因為美麗的外表而忘記保持警覺。",role:"在本網站的探索故事中，她象徵森林的誘惑與迷失。"},
+ {id:"myling",icon:"👻",name:"Myling",zh:"嬰兒亡靈",origin:"瑞典民間鬼怪傳說",story:"Myling 是北歐民間故事中的亡靈形象，常與未被妥善安葬的嬰兒傳說相連。不同地區的故事版本有所差異。",role:"在本網站中，牠提醒旅人留意被遺忘的聲音與故事。"},
+ {id:"brook",icon:"🐎",name:"Bäckahästen",zh:"溪馬",origin:"北歐水域傳說",story:"Bäckahästen 是與溪流、河岸相關的神祕馬匹。傳說中牠可能引誘人靠近水邊，象徵自然既美麗又不可輕忽的一面。",role:"在本網站中，牠守候於結霜溪流旁。"},
+ {id:"raven",icon:"🐦‍⬛",name:"Night Raven",zh:"夜鴉",origin:"遊戲中的超自然意象",story:"黑色鳥影與夜晚、預兆和未知相連。不同民俗傳統對烏鴉的象徵各有不同，不應將遊戲呈現視為單一固定的歷史信仰。",role:"在本網站中，牠的鳴叫引導旅人注意環境中的細節。"},
+ {id:"grim",icon:"🐺",name:"Church Grim",zh:"教堂守護靈",origin:"英國與北歐相關民俗傳說",story:"Church Grim 是守護教堂與墓地的靈體形象，常被描繪成黑色動物。相關傳說在北歐與英國部分地區流傳。",role:"在本網站中，牠守在教堂入口，象徵禁忌與守護。"}
+];
+const diaryEntries=[
+ {date:"10 月 8 日",title:"第一道痕跡",text:"我在小屋附近找到一頁舊紙。紙上寫著：入口不是門，而是一個倒轉的方向。有人用鉛筆在旁邊畫下了形狀。",symbol:"▽",hint:"留意「倒轉的方向」這句話。"},
+ {date:"10 月 30 日",title:"水面的倒影",text:"溪流結冰了，但冰面仍映出一個奇怪的影子。它像月亮被一道界線切開，只留下右側的光。",symbol:"◐",hint:"想像一個被垂直分開、右側較亮的圓。"},
+ {date:"11 月 19 日",title:"樹上的記號",text:"森林深處有一棵老樹。樹皮上的刻痕四四方方，像是有人想把一段秘密關在裡面。",symbol:"□",hint:"四條邊圍成的形狀。"},
+ {date:"11 月 29 日",title:"遠方的山影",text:"霧散開一瞬間，我看見遠方山峰的輪廓。日記邊緣有一個尖端朝上的記號。",symbol:"△",hint:"三條邊，尖端朝上。"},
+ {date:"12 月 18 日",title:"最後的回聲",text:"教堂鐘聲落下後，石階旁出現一道向上開口的弧線，像一個沒有封口的碗。",symbol:"◡",hint:"半圓的開口朝上。"}
+];
+const correctCode=diaryEntries.map(x=>x.symbol);
+function go(id){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==id));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="diary")renderDiary();if(id==="box")renderBox();
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+function showPlace(id,btn){
+ const p=places[id];state.places.add(id);
+ document.querySelectorAll(".map-pin").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");
+ document.getElementById("placeDetail").innerHTML=`<div class="big-icon">${p.icon}</div><span class="kicker">${p.en}</span><h3>${p.name}</h3><p>${p.story}</p><div class="message">${p.clue}</div><p class="map-note">已探索：<strong>${state.places.size}</strong> / 5 個地點</p>`;
+ document.getElementById("placeCount").textContent=state.places.size;
+ if(state.places.size===5)toast("森林探索完成！你已走訪所有地點。");
+}
+function renderCreatures(){
+ document.getElementById("creatureGrid").innerHTML=creatures.map(c=>`<button class="creature-card" onclick="showCreature('${c.id}')"><div class="creature-art">${c.icon}</div><div class="creature-info"><strong>${c.name}</strong><small>${c.zh}</small></div></button>`).join("");
+}
+function showCreature(id){
+ const c=creatures.find(x=>x.id===id);state.creatures.add(id);
+ const box=document.getElementById("creatureDetail");box.classList.remove("hidden");
+ box.innerHTML=`<div class="detail-grid"><div class="detail-art">${c.icon}</div><div><span class="kicker">FOLKLORE FILE</span><h2 class="creature-name">${c.name}｜${c.zh}</h2><span class="tag">${c.origin}</span><p>${c.story}</p><p><strong>在本次體驗中的角色：</strong>${c.role}</p></div></div>`;
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+ if(state.creatures.size===5)toast("圖鑑已全部探索！");
+}
+function renderDiary(){
+ document.getElementById("diaryTabs").innerHTML=diaryEntries.map((d,i)=>`<button class="diary-tab ${i===state.currentDiary?'active':''} ${state.diary.has(i)?'done':''}" onclick="openDiary(${i})">${d.date}<br>${state.diary.has(i)?"✓ 已記錄":"閱讀日記"}</button>`).join("");
+ const d=diaryEntries[state.currentDiary];
+ document.getElementById("diaryPaper").innerHTML=`<h3>${d.title}</h3><small>${d.date} · THEODOR'S NOTES</small><p>${d.text}</p><p class="clue">「　${state.diary.has(state.currentDiary)?d.symbol:"？"}　」</p><p><em>線索：${d.hint}</em></p>`;
+ document.getElementById("diaryProgress").style.width=(state.diary.size/5*100)+"%";
+ document.getElementById("diaryProgressText").textContent=`已找到 ${state.diary.size} / 5 個符號`;
+ const msg=document.getElementById("diaryMessage");msg.classList.add("hidden");
+}
+function openDiary(i){state.currentDiary=i;renderDiary()}
+function findCurrentSymbol(){
+ const i=state.currentDiary;state.diary.add(i);renderDiary();
+ const msg=document.getElementById("diaryMessage");msg.classList.remove("hidden");msg.textContent=`已記錄 ${diaryEntries[i].date} 的符號：${diaryEntries[i].symbol}`;
+ if(state.diary.size===5)toast("五個符號都已找到！前往木盒解謎。");
+}
+function renderBox(){
+ document.getElementById("collectedSymbols").innerHTML=diaryEntries.map((d,i)=>`<span class="symbol-chip ${state.diary.has(i)?'found':''}" title="${d.date}">${state.diary.has(i)?d.symbol:"？"}</span>`).join("");
+ document.getElementById("codeSlots").innerHTML=Array.from({length:5},(_,i)=>`<input aria-label="第 ${i+1} 個符號" readonly value="${state.code[i]||""}" placeholder="?" />`).join("");
+}
+function addSymbol(s){
+ if(s==="⌫"){state.code.pop()}else if(state.code.length<5){state.code.push(s)}
+ renderBox();
+}
+function clearCode(){state.code=[];renderBox();document.getElementById("boxMessage").classList.add("hidden")}
+function checkBox(){
+ const msg=document.getElementById("boxMessage");msg.classList.remove("hidden");msg.classList.remove("error");
+ if(state.diary.size<5){msg.classList.add("error");msg.textContent="木盒仍然沉睡。你需要先閱讀並記錄五篇日記中的符號。";return}
+ if(state.code.length!==5){msg.classList.add("error");msg.textContent="還需要五個符號，才能嘗試開啟木盒。";return}
+ if(state.code.join("")===correctCode.join("")){
+   state.boxOpen=true;msg.textContent="喀的一聲，木盒開啟了。你找到一封來自未來的信。";
+   document.getElementById("boxLetter").classList.remove("hidden");toast("木盒已開啟！");
+ }else{
+   msg.classList.add("error");msg.textContent="木盒沒有反應。再想想日記的日期順序，以及每個形狀的方向。";
+ }
+}
+const endings={
+ change:{title:"你選擇改變未來",en:"A DIFFERENT PATH",text:"你把信收進口袋，轉身走回森林。這一次，你不再追逐預言，而是決定在悲劇發生之前，先與重要的人好好談一次。遠處的鐘聲再次響起，但這次，你聽見了新的可能。",note:"未來並未保證改變，但你已經做出了不同的選擇。"},
+ accept:{title:"你選擇接受命運",en:"THE QUIET PROPHECY",text:"你將木盒輕輕闔上。雪落在肩頭，森林沒有給你更多答案。你終於明白，預言不是命令，而是一面映照內心的鏡子。你帶著所知的一切，安靜地走出森林。",note:"接受命運，不代表放棄選擇。"},
+ unknown:{title:"你走向未知",en:"BEYOND THE TREES",text:"你沒有拿走信，也沒有再看一次預言。你沿著一條地圖上不存在的小徑前進。樹影逐漸消失，前方出現第一道晨光。也許真正的旅程，從不需要知道終點。",note:"未知不是空白，而是尚未被寫下的故事。"}
+};
+function chooseEnding(id,btn){
+ state.ending=id;document.querySelectorAll(".choice-btn").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");
+ const e=endings[id],panel=document.getElementById("endingPanel");panel.classList.remove("hidden");
+ panel.innerHTML=`<div class="kicker">${e.en}</div><h2>${e.title}</h2><p>${e.text}</p><p><strong>${e.note}</strong></p><small>這是本網站創作的延伸結局，並非《Year Walk》官方結局。</small>`;
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function resetAll(){
+ state.places.clear();state.creatures.clear();state.diary.clear();state.currentDiary=0;state.code=[];state.boxOpen=false;state.ending=null;
+ document.getElementById("placeDetail").innerHTML='<div class="big-icon">🌫️</div><span class="kicker">A PLACE UNKNOWN</span><h3>森林正在等待</h3><p class="lead">選擇地圖上的地點，聆聽它留下的故事。每一次探索都會留下記號。</p><p class="map-note">已探索：<strong id="placeCount">0</strong> / 5 個地點</p>';
+ document.querySelectorAll(".map-pin").forEach(x=>x.classList.remove("selected"));
+ document.getElementById("creatureDetail").classList.add("hidden");
+ document.getElementById("boxLetter").classList.add("hidden");document.getElementById("endingPanel").classList.add("hidden");
+ document.querySelectorAll(".choice-btn").forEach(b=>b.classList.remove("selected"));
+ renderDiary();renderBox();go("home");toast("旅程已重新開始。");
+}
+renderCreatures();renderDiary();renderBox();
+</script>
+</body>
+</html>
